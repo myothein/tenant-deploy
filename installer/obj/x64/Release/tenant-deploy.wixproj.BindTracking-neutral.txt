@@ -1,0 +1,17 @@
+BuiltContentOutput	C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\cab1.cab
+BuiltPdbOutput	C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\TenantAgent.wixpdb
+BuiltTargetOutput	C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\TenantAgent.msi
+Input	..\bin\agentctl.exe
+Input	..\bin\nssm.exe
+Input	..\bin\tenant-agent.exe
+Input	..\bin\uninstall.exe
+Input	..\config\agent.env
+Input	..\config\agent.template.json
+Input	..\data\outbox.db
+Input	..\deploy\install.ps1
+Input	..\deploy\repair.ps1
+Input	..\deploy\uninstall.ps1
+Input	..\LICENSE
+Input	..\README.txt
+Input	..\VERSION
+Intermediate	C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\cab1.cab

@@ -1,0 +1,31 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Fragment>
+
+    <!-- ========================= -->
+    <!-- Application binaries      -->
+    <!-- ========================= -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLDIR" Name="TenantAgent">
+        <Directory Id="BIN_DIR" Name="bin"/>
+
+        <!-- NEW: Deploy scripts folder -->
+        <Directory Id="DEPLOY_DIR" Name="deploy"/>
+      </Directory>
+    </StandardDirectory>
+
+    <!-- ========================= -->
+    <!-- Writable runtime data     -->
+    <!-- ========================= -->
+    <StandardDirectory Id="CommonAppDataFolder">
+      <Directory Id="TENANT_DATA" Name="TenantAgent">
+        <Directory Id="CONFIG_DIR" Name="config"/>
+        <Directory Id="DATA_DIR" Name="data"/>
+        <Directory Id="LOGS_DIR" Name="logs">
+          <Directory Id="AGENT_LOGS" Name="agent"/>
+          <Directory Id="CTL_LOGS" Name="agentctl"/>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+  </Fragment>
+</Wix>

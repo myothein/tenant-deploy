@@ -1,0 +1,36 @@
+{
+  "service": {
+    "name": "TenantAgent",
+    "description": "Tenant Agent Service for client machines",
+    "startupType": "Automatic"
+  },
+  "logging": {
+    "level": "info",
+    "folder": "C:\\ProgramData\\TenantAgent\\logs\\agent",
+    "retentionDays": 30,
+    "maxFileSizeMB": 10
+  },
+  "database": {
+    "outboxPath": "C:\\ProgramData\\TenantAgent\\data\\outbox.db",
+    "backupIntervalMinutes": 60
+  },
+  "network": {
+    "serverUrl": "https://tenant-server.example.com/api",
+    "retryCount": 3,
+    "retryDelaySeconds": 10
+  },
+  "agent": {
+    "checkIntervalSeconds": 30,
+    "maxConcurrentJobs": 5,
+    "enableTray": false
+  },
+  "security": {
+    "tlsVerify": true,
+    "allowedIPs": [],
+    "certificatePath": ""
+  },
+  "features": {
+    "autoUpdate": true,
+    "selfHealing": true
+  }
+}

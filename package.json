@@ -1,0 +1,40 @@
+{
+  "name": "tenant-deploy",
+  "version": "1.2.0",
+  "description": "Tenant Agent MSI installer project",
+  "private": true,
+  "scripts": {
+    "clean": "rimraf build dist",
+    "build:msi": "npm run clean && powershell -ExecutionPolicy Bypass -File ci\\build.ps1",
+    "release": "powershell -ExecutionPolicy Bypass -File ci\\release.ps1",
+    "version:bump": "powershell -ExecutionPolicy Bypass -File ci\\version.ps1",
+    "test:install": "powershell -ExecutionPolicy Bypass -File test\\install.ps1",
+    "test:upgrade": "powershell -ExecutionPolicy Bypass -File test\\upgrade.ps1",
+    "test:uninstall": "powershell -ExecutionPolicy Bypass -File test\\uninstall.ps1",
+    "test:all": "npm run test:install && npm run test:upgrade && npm run test:uninstall"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "rimraf": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "tenant",
+    "msi",
+    "installer",
+    "windows",
+    "service"
+  ],
+  "author": "Your Company Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YourOrg/tenant-deploy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YourOrg/tenant-deploy/issues"
+  },
+  "homepage": "https://github.com/YourOrg/tenant-deploy#readme"
+}

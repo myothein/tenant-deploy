@@ -1,0 +1,99 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <!-- ========================================================= -->
+  <!-- Custom Actions -->
+  <!-- ========================================================= -->
+  <Fragment>
+
+    <!-- ===== INSTALL ===== -->
+
+    <!-- Pass INSTALLDIR to deferred CA -->
+    <CustomAction
+        Id="SetInstallScriptData"
+        Property="RunInstallScript"
+        Value="[INSTALLDIR]" />
+
+    <!-- Run deploy\install.ps1 -->
+    <CustomAction
+        Id="RunInstallScript"
+        Execute="deferred"
+        Impersonate="no"
+        Return="check"
+        ExeCommand='powershell.exe -NoProfile -ExecutionPolicy Bypass -File "[CustomActionData]deploy\install.ps1"'
+        Directory="INSTALLDIR" />
+
+
+    <!-- ===== REPAIR ===== -->
+
+    <CustomAction
+        Id="SetRepairScriptData"
+        Property="RunRepairScript"
+        Value="[INSTALLDIR]" />
+
+    <CustomAction
+        Id="RunRepairScript"
+        Execute="deferred"
+        Impersonate="no"
+        Return="check"
+        ExeCommand='powershell.exe -NoProfile -ExecutionPolicy Bypass -File "[CustomActionData]deploy\repair.ps1"'
+        Directory="INSTALLDIR" />
+
+
+    <!-- ===== UNINSTALL ===== -->
+
+    <CustomAction
+        Id="SetUninstallScriptData"
+        Property="RunUninstallScript"
+        Value="[INSTALLDIR]" />
+
+    <CustomAction
+        Id="RunUninstallScript"
+        Execute="deferred"
+        Impersonate="no"
+        Return="check"
+        ExeCommand='powershell.exe -NoProfile -ExecutionPolicy Bypass -File "[CustomActionData]deploy\uninstall.ps1"'
+        Directory="INSTALLDIR" />
+
+  </Fragment>
+
+  <!-- ========================================================= -->
+  <!-- Execution Sequence -->
+  <!-- ========================================================= -->
+  <Fragment>
+
+    <InstallExecuteSequence>
+
+      <!-- INSTALL -->
+      <Custom Action="SetInstallScriptData"
+              Before="RunInstallScript"
+              Condition="NOT Installed" />
+
+      <Custom Action="RunInstallScript"
+              After="InstallFiles"
+              Condition="NOT Installed" />
+
+
+      <!-- REPAIR -->
+      <Custom Action="SetRepairScriptData"
+              Before="RunRepairScript"
+              Condition="REINSTALL OR REINSTALLING" />
+
+      <Custom Action="RunRepairScript"
+              After="InstallFiles"
+              Condition="REINSTALL OR REINSTALLING" />
+
+
+      <!-- UNINSTALL -->
+      <Custom Action="SetUninstallScriptData"
+              Before="RunUninstallScript"
+              Condition="REMOVE='ALL'" />
+
+      <Custom Action="RunUninstallScript"
+              Before="RemoveFiles"
+              Condition="REMOVE='ALL'" />
+
+    </InstallExecuteSequence>
+
+  </Fragment>
+
+</Wix>

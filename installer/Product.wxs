@@ -1,0 +1,29 @@
+<?include Variables.wxi ?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package
+      Name="$(var.ProductName)"
+      Manufacturer="$(var.Manufacturer)"
+      Version="$(var.ProductVersion)"
+      UpgradeCode="$(var.UpgradeCode)"
+      InstallerVersion="500"
+      Compressed="yes"
+      Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate />
+
+    <Feature Id="MainFeature" Title="Tenant Agent" Level="1">
+      <!-- Existing component groups -->
+      <ComponentGroupRef Id="TenantAgent_Binaries"/>
+      <ComponentGroupRef Id="TenantAgent_Config"/>
+      <ComponentGroupRef Id="TenantAgent_Data"/>
+      <ComponentGroupRef Id="TenantAgent_Logs"/>
+      <ComponentGroupRef Id="TenantAgent_Docs"/>
+      <!-- NEW: Deploy scripts -->
+      <ComponentGroupRef Id="TenantAgent_DeployScripts"/>
+    </Feature>
+
+  </Package>
+
+</Wix>

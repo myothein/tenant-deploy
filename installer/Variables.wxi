@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<Include>
+  <?define ProductName = "Tenant Agent" ?>
+  <?define Manufacturer = "MyCompany" ?>
+  <?define ProductVersion = "1.2.0" ?>
+  <?define UpgradeCode = "{D9B8E6C7-ABCD-4321-8888-111122223333}" ?>
+</Include>

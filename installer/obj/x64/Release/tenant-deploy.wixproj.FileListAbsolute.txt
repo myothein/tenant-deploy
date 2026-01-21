@@ -1,0 +1,8 @@
+C:\Projects\ecommerce\packages\tenant-deploy\installer\bin\x64\Release\TenantAgent.msi
+C:\Projects\ecommerce\packages\tenant-deploy\installer\bin\x64\Release\cab1.cab
+C:\Projects\ecommerce\packages\tenant-deploy\installer\bin\x64\Release\TenantAgent.wixpdb
+C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\tenant-deploy.wixproj.CoreCompileInputs.cache
+C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\cab1.cab
+C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\TenantAgent.msi
+C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\TenantAgent.wixpdb
+C:\Projects\ecommerce\packages\tenant-deploy\installer\obj\x64\Release\tenant-deploy.wixproj.BindTracking-neutral.txt

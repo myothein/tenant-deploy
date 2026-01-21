@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Projects\\ecommerce\\packages\\tenant-deploy\\installer\\tenant-deploy.wixproj": {}
+  },
+  "projects": {
+    "C:\\Projects\\ecommerce\\packages\\tenant-deploy\\installer\\tenant-deploy.wixproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Projects\\ecommerce\\packages\\tenant-deploy\\installer\\tenant-deploy.wixproj",
+        "projectName": "TenantAgent",
+        "projectPath": "C:\\Projects\\ecommerce\\packages\\tenant-deploy\\installer\\tenant-deploy.wixproj",
+        "packagesPath": "C:\\Users\\Dell\\.nuget\\packages\\",
+        "outputPath": "C:\\Projects\\ecommerce\\packages\\tenant-deploy\\installer\\obj\\",
+        "projectStyle": "PackageReference",
+        "UsingMicrosoftNETSdk": false,
+        "configFilePaths": [
+          "C:\\Users\\Dell\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "native"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "native": {
+            "targetAlias": "native",
+            "projectReferences": {}
+          }
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "native": {
+          "targetAlias": "native"
+        }
+      }
+    }
+  }
+}
